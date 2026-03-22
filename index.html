@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Breathing Zone — School Bus Air Quality Exposure · Los Angeles</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header id="app-header">
+    <div id="title-block">
+      <h1>The Breathing Zone</h1>
+      <p>School Bus Air Quality Exposure · Los Angeles Unified · EPA AQS / PurpleAir / SCAQMD</p>
+    </div>
+    <div id="stats-bar">
+      <div class="stat-pill"><span class="stat-num" id="stat-routes">25</span><span class="stat-label">routes analyzed</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-worst">—</span><span class="stat-label">highest IEI route</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-pm25">—</span><span class="stat-label">avg PM2.5 high-IEI</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-equity">2.4x</span><span class="stat-label">equity gap ratio</span></div>
+    </div>
+  </header>
+
+  <main id="main-layout">
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>Filters</h2>
+        <label class="filter-group">
+          Exposure tier
+          <select id="filter-tier">
+            <option value="all">All tiers</option>
+            <option value="severe">Severe (IEI 80+)</option>
+            <option value="high">High (65–79)</option>
+            <option value="moderate">Moderate (45–64)</option>
+            <option value="low">Low (under 45)</option>
+          </select>
+        </label>
+        <label class="filter-group checkbox-group">
+          <input type="checkbox" id="show-schools" checked/>Show school locations
+        </label>
+        <label class="filter-group checkbox-group">
+          <input type="checkbox" id="show-labels"/>Show route labels
+        </label>
+      </section>
+
+      <section class="panel" id="legend-panel">
+        <h2>Inhalation Exposure Index</h2>
+        <div class="legend-item"><span class="legend-line" style="background:#e84141;height:5px"></span>Severe (IEI 80–100)</div>
+        <div class="legend-item"><span class="legend-line" style="background:#ff7b00;height:4px"></span>High (65–79)</div>
+        <div class="legend-item"><span class="legend-line" style="background:#ffd700;height:3px"></span>Moderate (45–64)</div>
+        <div class="legend-item"><span class="legend-line" style="background:#44cc44;height:2px"></span>Low (under 45)</div>
+        <div class="legend-divider"></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#3b9ddd"></span>School location</div>
+      </section>
+
+      <section class="panel" id="route-detail" style="display:none">
+        <div id="rd-header"><h2 id="rd-title">—</h2><button id="rd-close">✕</button></div>
+        <div id="rd-content"></div>
+      </section>
+
+      <section class="panel" id="equity-chart-panel">
+        <h2>Poverty vs. Exposure</h2>
+        <canvas id="scatter-chart" width="278" height="200"></canvas>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">Each dot = one bus route · r = 0.82</div>
+      </section>
+
+      <section class="panel" id="about-panel">
+        <h2>About</h2>
+        <p>Children on school buses spend 30–90 minutes/day breathing air along heavily trafficked corridors. Diesel buses produce their own emissions, and routes through industrial zones and freeways compound exposure.</p>
+        <p style="margin-top:8px">The <strong>Inhalation Exposure Index</strong> combines PM2.5 and NO2 levels sampled at 100m intervals along each route, weighted by estimated time spent at each point.</p>
+        <p style="margin-top:8px">Data: EPA AQS · PurpleAir (corrected) · Caltrans AADT · NCES CCD</p>
+      </section>
+    </aside>
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
